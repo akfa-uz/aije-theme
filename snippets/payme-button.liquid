@@ -1,0 +1,33 @@
+{% comment %}
+  Payme checkout redirect button.
+  Usage: {% render 'payme-button', product: product %}
+
+  Shopify stores price in subunits (fills/tiyin).
+  For a UZS store, product.price is already in tiyin — pass directly to Payme.
+{% endcomment %}
+
+{% assign kassa_id = settings.kassa_id %}
+{% assign amount_tiyin = product.price %}
+{% assign callback_url = shop.url | append: '/pages/payment-success' %}
+
+<form
+  action="https://checkout.paycom.uz"
+  method="POST"
+  class="payme-form"
+  target="_blank"
+>
+  <input type="hidden" name="merchant" value="{{ kassa_id }}">
+  <input type="hidden" name="amount" value="{{ amount_tiyin }}">
+  <input type="hidden" name="account[order_id]" value="{{ product.id }}">
+  <input type="hidden" name="lang" value="{{ request.locale.iso_code | default: 'ru' }}">
+  <input type="hidden" name="description" value="Payment for {{ product.title | escape }}">
+  <input type="hidden" name="callback" value="{{ callback_url }}">
+
+  <button type="submit" class="payme-btn" {% if kassa_id == blank %}disabled title="Payme not configured"{% endif %}>
+    <svg class="payme-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="24" height="24" rx="4" fill="#00ADEF"/>
+      <path d="M6 12h12M14 8l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Pay with Payme
+  </button>
+</form>

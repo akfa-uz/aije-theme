@@ -1,0 +1,21 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Aije",
+    "theme_version": "1.0.0",
+    "theme_author": "Aije",
+    "theme_documentation_url": "https://shopify.dev",
+    "theme_support_url": "https://shopify.dev"
+  },
+  {
+    "name": "Payme Settings",
+    "settings": [
+      {
+        "type": "text",
+        "id": "kassa_id",
+        "label": "Payme Kassa ID",
+        "info": "Your Merchant/Kassa ID from merchant.paycom.uz"
+      }
+    ]
+  }
+]

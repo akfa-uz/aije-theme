@@ -1,0 +1,9 @@
+{
+  "general": {
+    "site_name": "Aije"
+  },
+  "products": {
+    "pay_with_payme": "Pay with Payme",
+    "no_products": "No products available yet."
+  }
+}
